@@ -2,7 +2,6 @@
 
 Java 21 and Spring Boot demo of per-user token buckets. MySQL stores quotas. Redis runs token consumption and refill in one atomic Lua script, so application instances using the same Redis server share each user's bucket.
 
-Inspired by [kunalkumar2142/rate-limit](https://github.com/kunalkumar2142/rate-limit).
 
 ## Run locally
 
