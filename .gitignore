@@ -3,3 +3,5 @@
 .vscode/
 *.iml
 .env
+.git
+.env.example

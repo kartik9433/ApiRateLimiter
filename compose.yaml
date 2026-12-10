@@ -10,9 +10,28 @@ services:
       - "127.0.0.1:3306:3306"
     volumes:
       - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
   redis:
     image: redis:7.4
     ports:
       - "127.0.0.1:6379:6379"
+  app:
+    build: .
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/rate_limit_db
+      DB_USER: ${DB_USER:-rate_limiter}
+      DB_PASSWORD: ${DB_PASSWORD:?Copy .env.example to .env}
+      REDIS_HOST: redis
+    ports:
+      - "9090:9090"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
 volumes:
   mysql-data:
